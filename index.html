@@ -4,19 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b0d12">
-  <title>Favoritos</title>
+  <meta name="theme-color" content="#0b0b0d">
+  <title>Accesos</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b0d12;
-      --card: #151924;
-      --card-hover: #1d2332;
-      --border: #242b3a;
-      --text: #e8ebf2;
-      --muted: #7d8699;
-      --accent-a: #6d5efc;
-      --accent-b: #22d3ee;
+      --bg: #0b0b0d;
+      --card: #16161a;
+      --card-hover: #1e1e23;
+      --border: #2a2a31;
+      --text: #e8e8ea;
+      --muted: #85858e;
     }
 
     * {
@@ -35,114 +33,12 @@
     }
 
     body {
-      position: relative;
-      overflow-x: hidden;
-      padding: calc(env(safe-area-inset-top) + 28px) 16px calc(env(safe-area-inset-bottom) + 28px);
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -20% -20% auto -20%;
-      height: 60%;
-      background: radial-gradient(circle at 50% 0%, rgba(109, 94, 252, 0.25), transparent 70%);
-      pointer-events: none;
-      z-index: -1;
+      padding: calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 20px);
     }
 
     .container {
-      max-width: 480px;
+      max-width: 460px;
       margin: 0 auto;
-    }
-
-    header {
-      position: relative;
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .server-panel {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .server-btn {
-      display: block;
-      padding: 14px;
-      border-radius: 18px;
-      border: none;
-      color: #fff;
-      font-size: 0.95rem;
-      font-weight: 700;
-      text-align: center;
-      text-decoration: none;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .server-btn.on {
-      background: #1f9d55;
-    }
-
-    .server-btn.off {
-      background: #c0392b;
-    }
-
-    .server-btn:active {
-      transform: scale(0.97);
-    }
-
-    .server-btn.maint {
-      background: #d98324;
-    }
-
-    .server-btn.maint-done {
-      background: #2f7d8a;
-    }
-
-    .confirm-text {
-      font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .server-msg {
-      grid-column: 1 / -1;
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-align: center;
-      min-height: 1.2em;
-    }
-
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
-      font-size: 26px;
-      box-shadow: 0 8px 24px rgba(109, 94, 252, 0.35);
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #fff, #b9c2d6);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .subtitle {
-      margin-top: 6px;
-      font-size: 0.9rem;
-      color: var(--muted);
     }
 
     .list {
@@ -152,32 +48,25 @@
     }
 
     .btn {
-      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 14px 8px;
       min-height: 104px;
+      padding: 14px 8px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       color: var(--text);
-      text-decoration: none;
       text-align: center;
-      overflow: hidden;
-      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.1s ease;
       user-select: none;
-    }
-
-    .btn::before {
-      display: none;
     }
 
     .btn:hover {
       background: var(--card-hover);
-      border-color: #323b50;
     }
 
     .btn:active {
@@ -186,72 +75,79 @@
     }
 
     .btn:focus-visible {
-      outline: 2px solid var(--accent-b);
+      outline: 2px solid var(--muted);
       outline-offset: 2px;
     }
 
     .icon {
-      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: rgba(109, 94, 252, 0.14);
-      font-size: 19px;
-    }
-
-    .info {
-      min-width: 0;
-      width: 100%;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #202027;
+      font-size: 18px;
     }
 
     .name {
       display: block;
+      width: 100%;
       font-size: 0.86rem;
       font-weight: 600;
       line-height: 1.25;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .host {
-      display: none;
-    }
-
-    .arrow {
-      display: none;
-    }
-
-    .btn:hover .arrow {
-      transform: translateX(3px);
-      color: var(--accent-b);
-    }
-
-    footer {
-      margin-top: 28px;
-      text-align: center;
-      font-size: 0.75rem;
-      color: #4a5366;
-    }
     .tool-btn {
       display: block;
       width: 100%;
-      margin-top: 16px;
-      padding: 14px;
+      margin-top: 10px;
+      padding: 15px;
       border: 1px solid var(--border);
-      border-radius: 18px;
-      background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
-      color: #fff;
-      font-size: 1rem;
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .tool-btn:active {
+      background: var(--card-hover);
+    }
+
+    .server-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .server-btn {
+      padding: 14px 8px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
     }
 
-    .bot-links {
-      display: none;
+    .server-btn:active {
+      background: var(--card-hover);
+      transform: scale(0.98);
+    }
+
+    .server-msg {
+      grid-column: 1 / -1;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      min-height: 1em;
     }
 
     dialog {
@@ -265,17 +161,17 @@
     }
 
     dialog::backdrop {
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.7);
     }
 
     dialog h2 {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       margin-bottom: 14px;
     }
 
     dialog label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
       margin-bottom: 6px;
     }
@@ -291,6 +187,12 @@
       font-family: inherit;
     }
 
+    .confirm-text {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
     .out {
       display: none;
       margin-top: 14px;
@@ -300,7 +202,7 @@
       border: 1px solid var(--border);
       white-space: pre-line;
       font-family: ui-monospace, Menlo, monospace;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .row {
@@ -314,104 +216,71 @@
       padding: 12px;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: var(--card-hover);
+      background: #202027;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 600;
       font-family: inherit;
       cursor: pointer;
     }
 
-    .row button.primary {
-      background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
-      border: none;
-      color: #fff;
-      font-weight: 600;
+    .row button:active {
+      background: var(--card-hover);
     }
 
     .error {
       display: none;
       margin-top: 12px;
-      color: #ff6b6b;
-      font-size: 0.85rem;
+      color: #c9c9cf;
+      font-size: 0.82rem;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="logo">⭐</div>
-      <h1>Favoritos</h1>
-      <p class="subtitle">Tus accesos de uso diario</p>
-    </header>
-
-    <!-- Cambia href, icono y nombre de cada enlace. El texto de .host es solo informativo. -->
     <nav class="list">
       <a class="btn" target="_blank" rel="noopener noreferrer" href="https://fenix.3dtienda.xyz/BvmEzKDI/">
         <span class="icon">🛒</span>
-        <span class="info">
-          <span class="name">Reseller</span>
-          <span class="host">fenix.3dtienda.xyz</span>
-        </span>
-        <span class="arrow">›</span>
+        <span class="name">Reseller</span>
       </a>
 
       <a class="btn" target="_blank" rel="noopener noreferrer" href="https://rslcm2026.3dtienda.xyz/TdOkFrns/">
         <span class="icon">🛠️</span>
-        <span class="info">
-          <span class="name">Admin</span>
-          <span class="host">rslcm2026.3dtienda.xyz</span>
-        </span>
-        <span class="arrow">›</span>
+        <span class="name">Admin</span>
       </a>
 
       <a class="btn" target="_blank" rel="noopener noreferrer" href="http://51.68.199.32:8080/reseller#users">
         <span class="icon">🎬</span>
-        <span class="info">
-          <span class="name">Plex Panel Reseller</span>
-          <span class="host">51.68.199.32:8080</span>
-        </span>
-        <span class="arrow">›</span>
+        <span class="name">Plex Panel Reseller</span>
       </a>
 
       <a class="btn" target="_blank" rel="noopener noreferrer" href="http://51.68.199.32:8080/gestion-9yec2igbkk">
         <span class="icon">⚙️</span>
-        <span class="info">
-          <span class="name">Plex Panel Admin</span>
-          <span class="host">51.68.199.32:8080</span>
-        </span>
-        <span class="arrow">›</span>
+        <span class="name">Plex Panel Admin</span>
       </a>
 
       <a class="btn" target="_blank" rel="noopener noreferrer" href="https://forocoches.com/foro/">
         <span class="icon">💬</span>
-        <span class="info">
-          <span class="name">ForoCoches</span>
-          <span class="host">forocoches.com</span>
-        </span>
-        <span class="arrow">›</span>
+        <span class="name">ForoCoches</span>
       </a>
+
       <a class="btn" target="_blank" rel="noopener noreferrer" href="https://app.plex.tv/desktop/#!/settings/web/general">
         <span class="icon">🔐</span>
-        <span class="info">
-          <span class="name">Plex Admin</span>
-          <span class="host">app.plex.tv</span>
-        </span>
-        <span class="arrow">›</span>
+        <span class="name">Plex Admin</span>
       </a>
     </nav>
 
     <button class="tool-btn" id="openDialog">Crear datos de acceso</button>
 
     <div class="server-panel">
-      <button class="server-btn on" data-action="on">SERVER ON</button>
-      <button class="server-btn off" data-action="off">SERVER OFF</button>
-      <button class="server-btn maint" data-action="maint_on">🛠️ Mantenimiento</button>
-      <button class="server-btn maint-done" data-action="maint_off">✅ Fin mantenimiento</button>
+      <button class="server-btn" data-action="on">SERVER ON</button>
+      <button class="server-btn" data-action="off">SERVER OFF</button>
+      <button class="server-btn" data-action="maint_on">Mantenimiento</button>
+      <button class="server-btn" data-action="maint_off">Fin mantenimiento</button>
       <p class="server-msg" id="serverMsg"></p>
     </div>
-
-    <footer>Toca un favorito para abrirlo</footer>
   </div>
+
   <dialog id="dlg">
     <h2>Crear datos de acceso</h2>
     <label for="urlInput">Pega la URL</label>
@@ -419,17 +288,17 @@
     <p class="error" id="error">No he podido leer usuario y contraseña de esa URL.</p>
     <div class="out" id="out"></div>
     <div class="row">
-      <button type="button" class="primary" id="create">Crear</button>
+      <button type="button" id="create">Crear</button>
       <button type="button" id="copy" style="display:none">Copiar</button>
       <button type="button" id="close">Cerrar</button>
     </div>
   </dialog>
 
   <dialog id="confirmDlg">
-    <h2 id="confirmTitle">¿Estás seguro?</h2>
+    <h2>¿Estás seguro?</h2>
     <p id="confirmText" class="confirm-text"></p>
     <div class="row">
-      <button type="button" class="primary" id="confirmYes">Sí, enviar</button>
+      <button type="button" id="confirmYes">Sí, enviar</button>
       <button type="button" id="confirmNo">Cancelar</button>
     </div>
   </dialog>
@@ -522,9 +391,9 @@
           body: JSON.stringify({ action })
         });
         const data = await r.json().catch(() => ({}));
-        serverMsg.textContent = r.ok ? "✅ Enviado al grupo" : (data.error || "Error");
+        serverMsg.textContent = r.ok ? "Enviado" : (data.error || "Error");
       } catch {
-        serverMsg.textContent = "⚠️ No se pudo conectar";
+        serverMsg.textContent = "No se pudo conectar";
       }
     }
 
