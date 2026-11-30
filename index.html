@@ -275,6 +275,8 @@
 
     <button class="tool-btn" id="openDialog">Crear datos de acceso</button>
 
+    <button class="tool-btn" id="infoBtn">Info</button>
+
     <div class="server-panel">
       <button class="server-btn" data-action="on">SERVER ON</button>
       <button class="server-btn" data-action="off">SERVER OFF</button>
@@ -378,6 +380,117 @@
     });
 
     document.getElementById("close").addEventListener("click", () => dlg.close());
+
+    const INFO_HTML = `🦉 <b>OWL-SERVERS</b>
+──────────────────
+<b>LEE BIEN ESTA INFORMACIÓN, TODO LO QUE DEBES SABER ESTÁ PUESTO AQUÍ</b>
+
+Antes de nada debes saber que este es un sistema casero, por lo que puede haber fallos o interrupciones ocasionales.
+
+Todo lo explicado aquí, condiciones, apps, consejos… puede que mañana no sirva y cambie todo.
+
+Si buscas estabilidad al 100%, te recomendamos contratar servicios tradicionales como Movistar, Orange, etc.
+
+📡 <b>Calidad y Servicio Propio</b>
+• Servidor propio, sin reventas ni intermediarios.
+• Más de 400 canales, incluyendo el paquete Premium de M+.
+• Calidad de imagen en SD, HD, FHD y 6MB.
+• Respaldo garantizado en canales de fútbol.
+• Canales a través de fibra y satélite.
+
+🎥 <b>Contenido Completo</b>
+• Incluye canales internacionales, XXX y Videoclub como <b>REGALO</b>.
+• Guía de programación (EPG) para una experiencia más cómoda.
+
+🤝 <b>Soporte Garantizado</b>
+• Grupo exclusivo en Telegram con más de 1000 clientes activos para información y soporte.
+
+⚠️ <b>Información Importante</b>
+• Plazas limitadas, no te quedes sin tu acceso.
+• Uso <b>EXCLUSIVO</b> en dispositivos Android, iOS (AppleTV <b>NO TEMPORALMENTE</b>) y PC.
+<b>NO DISPONIBLE PARA SMART TVS</b>
+• Nota: este es un sistema casero, por lo que puede haber fallos o interrupciones ocasionales. Si buscas estabilidad al 100%, te recomendamos contratar servicios tradicionales como Movistar, Orange, etc.
+
+🔑 <b>Detalles importantes</b>
+• Para 2 o más conexiones se proporcionan accesos independientes.
+• Se entrega únicamente usuario y contraseña para las apps.
+• <b>TIEMPO DE ENTREGA ENTRE 5 MINUTOS Y 24H.</b> Puede alargarse hasta 72H si es en fin de semana o festivo.
+
+¡Contáctanos y disfruta del mejor contenido desde casa!
+
+──────────────────
+🎬 <b>FÉNIX PLEX</b>
+──────────────────
+
+Todo lo mejor de Netflix, HBO, Prime Vídeo, Disney+ en una sola plataforma.
+
+Contenido 1080p / 720p actualizado constantemente.
+
+📺 <b>Dispositivos compatibles</b>
+• Smart TV, TV BOX, PC: Windows/Linux/MAC, Móvil iOS/Android, Tablet iOS/Android, consolas, etc.
+• <b>Acceso limitado de clientes</b> para su mejor funcionamiento.
+
+Más de 9000 películas, más de 3000 series.
+
+⛔ <b>Normas de obligado cumplimiento</b> ⛔
+
+1. No se permite tener más visualizaciones simultáneas de las contratadas.
+
+2. No está permitido transcodificar o cambiar de calidad de la original a una inferior bajo ningún concepto. La misma película puedes tenerla en una calidad inferior.
+
+3. La bajada de calidad del resto de contenido está sujeta a la cantidad de visionados que tenga en ese momento el servidor.
+
+4. Si cortamos la visualización de contenido enviando un mensaje a tu dispositivo y haces caso omiso al aviso, reiteradas veces, nos reservamos el derecho de desactivar las bibliotecas hasta que podamos contactar con el usuario.
+
+5. Se reserva el derecho a cancelar tu cuenta sin reembolso si se incumplen reiteradamente estos puntos.
+
+6. Las calidades de imagen en las aplicaciones de visualización del contenido deberán estar en <b>MÁXIMO</b> o <b>ORIGINAL</b> dependiendo del modelo de SmartTV, Tvbox o dispositivo de retransmisión.
+
+💰 <b>Precios SOLO CANALES</b>
+
+<b>1 MES</b>
+• 1 conexión = 10€
+• 2 conexiones = 16€
+• A partir de 3 = 8€ cada una
+
+<b>3 MESES</b>
+• 1 conexión = 26€
+• 2 conexiones = 40€
+• A partir de 3 = 20€ cada una
+
+💰 <b>Precios PLEX</b>
+
+<b>3 MESES</b>
+• 1 conexión = 20€
+• 2 conexiones = 36€
+
+💰 <b>Precios CANALES + PLEX</b>
+
+<b>3 MESES</b>
+• 1 conexión = 42€
+• 2 conexiones = 72€`;
+
+    const INFO_TEXT = INFO_HTML.replace(/<[^>]*>/g, "");
+
+    document.getElementById("infoBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("infoBtn");
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              "text/html": new Blob([INFO_HTML.replace(/\n/g, "<br>")], { type: "text/html" }),
+              "text/plain": new Blob([INFO_TEXT], { type: "text/plain" })
+            })
+          ]);
+        } else {
+          await navigator.clipboard.writeText(INFO_TEXT);
+        }
+        btn.textContent = "Copiado";
+      } catch {
+        btn.textContent = "No se pudo copiar";
+      }
+      setTimeout(() => (btn.textContent = "Info"), 1800);
+    });
 
     const ENDPOINT = "https://fenix-bot-production-e7a4fff5.up.railway.app/server";
     const serverMsg = document.getElementById("serverMsg");
