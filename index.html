@@ -121,6 +121,17 @@
       background: var(--card-hover);
     }
 
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .pair .tool-btn {
+      margin-top: 0;
+    }
+
     .server-panel {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -275,7 +286,10 @@
 
     <button class="tool-btn" id="openDialog">Crear datos de acceso</button>
 
-    <button class="tool-btn" id="infoBtn">Info</button>
+    <div class="pair">
+      <button class="tool-btn" id="infoBtn">Info</button>
+      <button class="tool-btn" id="payBtn">PayPal</button>
+    </div>
 
     <div class="server-panel">
       <button class="server-btn" data-action="on">SERVER ON</button>
@@ -472,6 +486,22 @@ Más de 9000 películas, más de 3000 series.
 
     const INFO_TEXT = INFO_HTML.replace(/<[^>]*>/g, "");
 
+    const PAY_HTML = `💰 <b>PayPal</b>
+──────────────────
+
+<b>LEER MUY BIEN ANTES DE ENVIAR NADA!!!!!</b>
+
+🛑 <b>MUY IMPORTANTE</b> 🛑
+
+• <b>SIN CONCEPTO.</b>
+• <b>COMO AMIGO O FAMILIAR O PERSONA DE CONFIANZA.</b>
+
+📸 Pasa captura por privado:
+
+📧 theloypm@gmail.com`;
+
+    const PAY_TEXT = PAY_HTML.replace(/<[^>]*>/g, "");
+
     function legacyCopy(text) {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -491,15 +521,14 @@ Más de 9000 películas, más de 3000 series.
       return ok;
     }
 
-    document.getElementById("infoBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("infoBtn");
+    async function copyBlock(html, plain, btn, label) {
       let done = false;
       try {
         if (navigator.clipboard && window.ClipboardItem) {
           await navigator.clipboard.write([
             new ClipboardItem({
-              "text/html": new Blob([INFO_HTML.replace(/\n/g, "<br>")], { type: "text/html" }),
-              "text/plain": new Blob([INFO_TEXT], { type: "text/plain" })
+              "text/html": new Blob([html.replace(/\n/g, "<br>")], { type: "text/html" }),
+              "text/plain": new Blob([plain], { type: "text/plain" })
             })
           ]);
           done = true;
@@ -509,15 +538,23 @@ Más de 9000 películas, más de 3000 series.
       }
       if (!done && navigator.clipboard) {
         try {
-          await navigator.clipboard.writeText(INFO_TEXT);
+          await navigator.clipboard.writeText(plain);
           done = true;
         } catch {
           done = false;
         }
       }
-      if (!done) done = legacyCopy(INFO_TEXT);
+      if (!done) done = legacyCopy(plain);
       btn.textContent = done ? "Copiado" : "No se pudo copiar";
-      setTimeout(() => (btn.textContent = "Info"), 1800);
+      setTimeout(() => (btn.textContent = label), 1800);
+    }
+
+    document.getElementById("infoBtn").addEventListener("click", () => {
+      copyBlock(INFO_HTML, INFO_TEXT, document.getElementById("infoBtn"), "Info");
+    });
+
+    document.getElementById("payBtn").addEventListener("click", () => {
+      copyBlock(PAY_HTML, PAY_TEXT, document.getElementById("payBtn"), "PayPal");
     });
 
     const ENDPOINT = "https://fenix-bot-production-e7a4fff5.up.railway.app/server";
