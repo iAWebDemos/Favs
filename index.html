@@ -472,8 +472,28 @@ Más de 9000 películas, más de 3000 series.
 
     const INFO_TEXT = INFO_HTML.replace(/<[^>]*>/g, "");
 
+    function legacyCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
     document.getElementById("infoBtn").addEventListener("click", async () => {
       const btn = document.getElementById("infoBtn");
+      let done = false;
       try {
         if (navigator.clipboard && window.ClipboardItem) {
           await navigator.clipboard.write([
@@ -482,13 +502,21 @@ Más de 9000 películas, más de 3000 series.
               "text/plain": new Blob([INFO_TEXT], { type: "text/plain" })
             })
           ]);
-        } else {
-          await navigator.clipboard.writeText(INFO_TEXT);
+          done = true;
         }
-        btn.textContent = "Copiado";
       } catch {
-        btn.textContent = "No se pudo copiar";
+        done = false;
       }
+      if (!done && navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(INFO_TEXT);
+          done = true;
+        } catch {
+          done = false;
+        }
+      }
+      if (!done) done = legacyCopy(INFO_TEXT);
+      btn.textContent = done ? "Copiado" : "No se pudo copiar";
       setTimeout(() => (btn.textContent = "Info"), 1800);
     });
 
